@@ -1,3 +1,15 @@
+/**
+ * portfolio-data.js — Base de datos pública bilingüe (ES/EN)
+ * Portafolio vivo de Adrián Álvarez Escamilla
+ *
+ * Cómo actualizar:
+ * - projects: agrega un objeto con title {es,en}, period, cat (ai|learning|build|community|strategy),
+ *             status (done|progress|proposal|review), org, desc {es,en}, tech [], link.
+ * - events:   agrega un objeto con date (YYYY-MM), period {es,en}, title {es,en}, place, role {es,en}.
+ * - creds:    agrega un objeto con year, title, org, status (credential|role|confirmed|course|review).
+ * - articles: agrega un objeto con title {es,en}, cat {es,en}, url, lang ('es'|'en').
+ * - locations: agrega/edita puntos del mapa (id, lat, lon, name {es,en}, type, period, title, desc).
+ */
 window.PORTFOLIO = {
   "projects": [
     {
@@ -994,7 +1006,8 @@ window.PORTFOLIO = {
         "es": "Diseño instruccional",
         "en": "Instructional design"
       },
-      "url": "https://www.linkedin.com/pulse/m%C3%A1s-all%C3%A1-de-usar-ia-dise%C3%B1ar-experiencias-aprendizaje-adri%C3%A1n-o6nbc"
+      "url": "https://www.linkedin.com/pulse/m%C3%A1s-all%C3%A1-de-usar-ia-dise%C3%B1ar-experiencias-aprendizaje-adri%C3%A1n-o6nbc",
+      "lang": "es"
     },
     {
       "title": {
@@ -1005,7 +1018,8 @@ window.PORTFOLIO = {
         "es": "Educación superior",
         "en": "Higher education"
       },
-      "url": "https://www.linkedin.com/pulse/integraci%C3%B3n-pedag%C3%B3gica-de-la-ia-generativa-en-%C3%A1lvarez-escamilla-y5phc"
+      "url": "https://www.linkedin.com/pulse/integraci%C3%B3n-pedag%C3%B3gica-de-la-ia-generativa-en-%C3%A1lvarez-escamilla-y5phc",
+      "lang": "es"
     },
     {
       "title": {
@@ -1016,7 +1030,8 @@ window.PORTFOLIO = {
         "es": "Creatividad e IA responsable",
         "en": "Creativity and responsible AI"
       },
-      "url": "https://www.linkedin.com/pulse/la-magia-de-ia-generativa-cuando-los-personajes-las-adri%C3%A1n-b2lfe"
+      "url": "https://www.linkedin.com/pulse/la-magia-de-ia-generativa-cuando-los-personajes-las-adri%C3%A1n-b2lfe",
+      "lang": "es"
     },
     {
       "title": {
@@ -1027,7 +1042,8 @@ window.PORTFOLIO = {
         "es": "Inteligencia artificial",
         "en": "Artificial intelligence"
       },
-      "url": "https://www.linkedin.com/pulse/la-revoluci%C3%B3n-de-los-modelos-lenguaje-gran-escala-y-adri%C3%A1n-aslve"
+      "url": "https://www.linkedin.com/pulse/la-revoluci%C3%B3n-de-los-modelos-lenguaje-gran-escala-y-adri%C3%A1n-aslve",
+      "lang": "es"
     },
     {
       "title": {
@@ -1038,7 +1054,8 @@ window.PORTFOLIO = {
         "es": "Alfabetización digital",
         "en": "Digital literacy"
       },
-      "url": "https://www.linkedin.com/pulse/introducci%C3%B3n-la-inteligencia-artificial-generativa-%C3%A1lvarez-escamilla-kzzie"
+      "url": "https://www.linkedin.com/pulse/introducci%C3%B3n-la-inteligencia-artificial-generativa-%C3%A1lvarez-escamilla-kzzie",
+      "lang": "es"
     },
     {
       "title": {
@@ -1049,7 +1066,8 @@ window.PORTFOLIO = {
         "es": "EdTech",
         "en": "EdTech"
       },
-      "url": "https://www.linkedin.com/pulse/descubriendo-el-futuro-tendencias-en-tecnolog%C3%ADa-%C3%A1lvarez-escamilla-fnqme"
+      "url": "https://www.linkedin.com/pulse/descubriendo-el-futuro-tendencias-en-tecnolog%C3%ADa-%C3%A1lvarez-escamilla-fnqme",
+      "lang": "es"
     },
     {
       "title": {
@@ -1060,7 +1078,8 @@ window.PORTFOLIO = {
         "es": "Innovación docente",
         "en": "Teaching innovation"
       },
-      "url": "https://www.linkedin.com/pulse/innovaciones-en-tecnolog%C3%ADa-educativa-desarrollando-de-adri%C3%A1n-heg2e"
+      "url": "https://www.linkedin.com/pulse/innovaciones-en-tecnolog%C3%ADa-educativa-desarrollando-de-adri%C3%A1n-heg2e",
+      "lang": "es"
     }
   ],
   "journey": [

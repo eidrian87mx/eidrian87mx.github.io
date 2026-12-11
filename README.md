@@ -1,29 +1,50 @@
-# Adrián Escamilla · Living Portfolio v2.0
+# Portafolio Vivo — Adrián Álvarez Escamilla (v3.0)
 
-Sitio estático bilingüe, sin backend, claves, dependencias de compilación ni CDN. Corte: 10 de diciembre de 2026. Incluye retrato local, mapa de trayectoria y dos demostraciones funcionales.
+Sitio estático bilingüe (ES/EN), con tema claro/oscuro, catálogo filtrable, mapa cartográfico local interactivo (Natural Earth), Innovation Lab y versión imprimible de CV. Diseñado para publicarse directamente en **GitHub Pages** sin servidor backend, sin secretos, sin compilación y sin dependencias externas.
 
-## Vista previa
-Abre `index.html` manteniendo toda la estructura de carpetas. También se entrega un HTML autónomo separado con imagen, mapa, CSS y JS embebidos.
+## Estructura del proyecto
 
-## GitHub Pages
-1. Crea un repositorio nuevo e independiente (público). Para un sitio de usuario, usa `<usuario>.github.io`. Para sitio de proyecto, usa cualquier nombre.
-2. Descomprime el ZIP y sube **todo el contenido** a la raíz del repositorio, incluida la carpeta `assets` y `.nojekyll`.
-3. En Settings → Pages → Build and deployment, elige Deploy from a branch, `main`, `/ (root)` y Save.
-4. Abre la URL indicada por Pages. Todos los recursos usan rutas relativas, por lo que funciona también en una URL de repositorio de proyecto.
-5. Antes de publicar, revisa los enlaces y las evidencias autorizadas.
+```text
+.
+├── index.html                 # Estructura semántica con rutas relativas
+├── styles.css                 # Sistema de diseño editorial tecnológico + modo oscuro + impresión
+├── main.js                    # Lógica interactiva, filtros, demos, mapa y accesibilidad
+├── portfolio-data.js          # Datos públicos bilingües estructurados (editable)
+├── map-data.js                # Cartografía vectorial local (América y México)
+├── assets/
+│   ├── adrian-escamilla.jpg   # Retrato original local
+│   └── favicon.svg            # Icono SVG local
+├── .nojekyll                  # Evita procesamiento Jekyll en GitHub Pages
+└── README.md                  # Esta guía
+```
 
-## Archivos
-- `index.html`: estructura y traducciones estáticas.
-- `styles.css`: diseño editorial, responsive, impresión y modo oscuro.
-- `portfolio-data.js`: proyectos, roles, formación, credenciales, eventos, publicaciones, cronología, competencias y lugares. Los registros bilingües tienen `es` y `en`.
-- `map-data.js`: geometrías locales del mapa. Cartografía base: Natural Earth, dominio público (https://www.naturalearthdata.com/about/terms-of-use/). Vista internacional de América y vista de México central; no representa rutas ni sedes precisas.
-- `main.js`: buscador, filtros, idioma, tema, mapa interactivo, CV y demos.
-- `assets/adrian-escamilla.jpg`: retrato suministrado por Adrián, optimizado y sin EXIF. Para sustituirlo, conserva el nombre de archivo o actualiza la ruta relativa.
-- `assets/favicon.svg`: monograma.
-- `.nojekyll`: publicación estática.
+## Cómo publicar en GitHub Pages
 
-## Actualizar sin rehacer la página
-Añade entradas a `portfolio-data.js` conservando su esquema. Para un lugar nuevo, agrega coordenadas, tipo de participación (`base`, `physical`, `virtual` o `reported`), descripción bilingüe y su ID en `map-data.js` en una vista geográfica pertinente. Actualiza también `markerText` en `main.js`. Mantén diferenciadas actividades realizadas, propuestas y compromisos futuros. El mapa de Ontario indica colaboración virtual, no viaje; Tri-Association conserva la distinción entre sede anunciada e impartición reportada. Fecha exacta del meetup de Puebla pendiente; no inventarla.
+1. Crea un repositorio en GitHub (por ejemplo, `portafolio` o `tu-usuario.github.io`) y sube todos los archivos manteniendo la carpeta `assets/`.
+2. En el repositorio, abre **Settings → Pages**.
+3. En **Build and deployment**, selecciona:
+   - **Source:** `Deploy from a branch`
+   - **Branch:** `main`
+   - **Folder:** `/ (root)`
+4. Haz clic en **Save** y espera 1–2 minutos a que GitHub genere la URL pública.
+5. Todas las rutas son relativas, por lo que funcionará tanto en `https://tu-usuario.github.io/` como en `https://tu-usuario.github.io/nombre-repo/`.
 
-## Reglas de contenido y privacidad
-La versión 2 respeta las correcciones de Adrián. Aptis B2 solo en certificaciones, con fecha no indicada. No atribuir estudios de doctorado: la colaboración fue desarrollo de SCORM. No publicar la base maestra privada, informes originales, contratos, datos de estudiantes/terceros, enlaces internos, identificadores ni materiales de clientes sin autorización. No se incluyen cifras de impacto sin verificar. Los artículos y referencias externas pueden requerir iniciar sesión; no han sido verificados individualmente. El CV se obtiene con el botón de impresión y Guardar como PDF. Las demos son nuevas, con datos sintéticos, no reproducciones de trabajos de clientes.
+## Cómo actualizar el contenido
+
+Edita únicamente `portfolio-data.js` (sin tocar el layout):
+
+- **Añadir proyecto:** agrega un objeto al arreglo `projects` con `title {es, en}`, `period`, `cat` (`ai`, `learning`, `build`, `community`, `strategy`), `status` (`done`, `progress`, `proposal`, `review`), `org`, `desc {es, en}`, `tech` y `link` (opcional).
+- **Añadir evento o conferencia:** agrega un objeto a `events` con `date`, `period {es, en}`, `title {es, en}`, `place` y `role {es, en}`.
+- **Añadir certificación:** agrega un objeto a `creds` con `year` (puede quedar vacío si no hay fecha), `title`, `org` y `status` (`credential`, `role`, `confirmed`, `course`, `review`).
+- **Añadir artículo:** agrega un objeto a `articles` con `title {es, en}`, `cat {es, en}`, `url` y `lang`.
+- **Añadir lugar al mapa:** agrega el punto en `locations` dentro de `portfolio-data.js` y añade su `id` al arreglo `ids` correspondiente en `map-data.js` (`americas` o `mexico`).
+
+## Verificación local rápida
+
+Puedes abrir `index.html` directamente en el navegador o servirlo localmente con:
+
+```bash
+python3 -m http.server 8000
+```
+
+y abrir `http://localhost:8000`.
